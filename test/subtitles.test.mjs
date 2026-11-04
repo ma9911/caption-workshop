@@ -9,3 +9,18 @@ test('invalid timing and overlaps are rejected rather than dropped',()=>{for(con
 test('cue settings, notes and empty lines are not silently discarded',()=>{for(const input of ['WEBVTT\n\nNOTE Hello','WEBVTT\n\n00:01.000 --> 00:02.000 align:start\nx',srt+'\n\nUnrecognised text'])assert.throws(()=>parse(input));});
 test('HTML-looking subtitle text is preserved as text',()=>{const payload='<img src=x onerror=alert(1)> & <script>alert(2)</script>';assert.equal(parse(serialize([{start:0,end:1000,text:payload}]))[0].text,payload);});
 test('caps and editorial reading-speed definition',()=>{assert.throws(()=>parse('x'.repeat(LIMITS.bytes+1)),/file-size/);assert.equal(readingSpeed({start:0,end:2000,text:'ab cd'}),2);assert.throws(()=>serialize([{start:0,end:1,text:'x'.repeat(LIMITS.cueText+1)}]),/cue-text/);});
+
+test('SRT and VTT roundtrips preserve significant leading and trailing cue spaces',()=>{
+ const cues=[{start:0,end:1000,text:'  Первая строка  \n\tВторая строка\t  '}];
+ for(const format of ['srt','vtt'])assert.deepEqual(parse(serialize(cues,format)),cues);
+});
+
+test('serialization enforces the documented UTF-8 export limit',()=>{
+ const cues=Array.from({length:100},(_,i)=>({start:i*2000,end:i*2000+1000,text:'я'.repeat(10000)}));
+ assert.throws(()=>serialize(cues),/file-size/);
+});
+
+test('cue text with boundary empty lines cannot be exported as a different block structure',()=>{
+ for(const text of ['\nHello','Hello\n',' \nHello','Hello\n\t'])
+  assert.throws(()=>serialize([{start:0,end:1000,text}]),/cue-text/);
+});

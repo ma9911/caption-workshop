@@ -15,17 +15,18 @@ export function validate(cues) {
   for (const cue of cues) {
     if (!Number.isSafeInteger(cue.start) || !Number.isSafeInteger(cue.end) || cue.start < 0 || cue.end <= cue.start) throw new Error('timing');
     if (cue.start < lastEnd) throw new Error('overlap');
-    if (typeof cue.text !== 'string' || !cue.text.trim() || cue.text.length > LIMITS.cueText || /\n\s*\n/.test(cue.text) || /[\u0000-\u0008\u000B-\u001F\u007F]/.test(cue.text)) throw new Error('cue-text');
+    if (typeof cue.text !== 'string' || !cue.text.trim() || cue.text.length > LIMITS.cueText || /(?:^\s*\n|\n\s*$|\n\s*\n)/.test(cue.text) || /[\u0000-\u0008\u000B-\u001F\u007F]/.test(cue.text)) throw new Error('cue-text');
     lastEnd = cue.end;
   }
   return cues;
 }
 export function parse(input) {
   if (new TextEncoder().encode(input).length > LIMITS.bytes) throw new Error('file-size');
-  let text = input.replace(/^\uFEFF/, '').replace(/\r\n?/g,'\n').trim();
+  const trimBlankLines = value => value.replace(/^(?:[ \t]*\n)+|(?:\n[ \t]*)+$/g, '');
+  let text = trimBlankLines(input.replace(/^\uFEFF/, '').replace(/\r\n?/g,'\n'));
   if (text.startsWith('WEBVTT')) {
     if (!/^WEBVTT(?:\n|$)/.test(text)) throw new Error('unsupported');
-    text = text.slice(6).trim();
+    text = trimBlankLines(text.slice(6));
   }
   const blocks = text.split(/\n[ \t]*\n/);
   if (blocks.length > LIMITS.cues) throw new Error('cue-count');
@@ -49,6 +50,8 @@ function time(ms, separator) {
 export function serialize(cues, format='srt') {
   validate(cues);
   if (!['srt','vtt'].includes(format)) throw new Error('format');
-  return (format==='vtt'?'WEBVTT\n\n':'')+cues.map((cue,i)=>`${i+1}\n${time(cue.start,format==='srt'?',':'.')} --> ${time(cue.end,format==='srt'?',':'.')}\n${cue.text}`).join('\n\n')+'\n';
+  const output = (format==='vtt'?'WEBVTT\n\n':'')+cues.map((cue,i)=>`${i+1}\n${time(cue.start,format==='srt'?',':'.')} --> ${time(cue.end,format==='srt'?',':'.')}\n${cue.text}`).join('\n\n')+'\n';
+  if (new TextEncoder().encode(output).length > LIMITS.bytes) throw new Error('file-size');
+  return output;
 }
 export function readingSpeed(cue) { return [...cue.text.replace(/\s/g,'')].length / ((cue.end-cue.start)/1000); }
