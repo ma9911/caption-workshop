@@ -2,7 +2,7 @@
 
 <img src="./public/src/assets/icon.svg" alt="Caption Workshop icon" width="112">
 
-[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+[English](README.md) · [Russian](README.ru.md) · [Spanish](README.es.md)
 
 ![JavaScript ES modules](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
 ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)
