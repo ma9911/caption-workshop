@@ -1,3 +1,12 @@
+function browserLanguage(key) {
+  let saved;
+  try { saved = globalThis.localStorage?.getItem(key); } catch {}
+  const supported = ['en', 'es', 'ru'];
+  if (supported.includes(saved)) return saved;
+  const nav = globalThis.navigator;
+  const languages = nav?.languages?.length ? nav.languages : [nav?.language];
+  return languages.map(value => String(value).trim().toLowerCase().split(/[-_]/)[0]).find(value => supported.includes(value)) || 'en';
+}
 import {parse,serialize,shift,validate,timestamp,readingSpeed,LIMITS} from './subtitles.mjs';
 const $=id=>document.getElementById(id);
 const languages={
@@ -6,8 +15,7 @@ ru:{language:'Язык',eyebrow:'ФИНАЛЬНАЯ ПРАВКА СУБТИТР�
 es:{language:'Idioma',eyebrow:'LA ÚLTIMA REVISIÓN DE SUBTÍTULOS',title:'Pequeños detalles. Mejores subtítulos.',intro:'Corrige el texto, ajusta los tiempos y exporta. Los subtítulos permanecen en esta pestaña.',source:'01 / Original',demo:'Ver ejemplo',upload:'Abrir SRT / VTT',paste:'O pega los subtítulos',load:'Cargar en el editor',limits:'Hasta 2 MB / 5.000 entradas. Solo entradas simples: se rechazan solapamientos y ajustes VTT.',editor:'02 / Editar y entregar',offset:'Desplazar todo (ms)',apply:'Aplicar',find:'Buscar / reemplazar (literal)',replace:'Reemplazar',speed:'CPS = caracteres sin espacios por segundo. Orientación editorial, no norma de plataforma.',empty:'Aquí comienza tu próximo subtítulo pulido.',srt:'Descargar .srt',vtt:'Descargar .vtt',footer:'LOCAL · Sin subida · Sin cuenta · Sin transcripción ni traducción',cues:'entradas',ok:'Actualizado. Listo para exportar.',saved:'Descarga solicitada. Revisa las descargas del navegador.',start:'Inicio',end:'Fin',text:'Texto del subtítulo',search:'Buscar texto',replacement:'Reemplazo',errors:{'file-size':'El archivo supera los 2 MB.','cue-count':'Usa entre 1 y 5.000 entradas.','timestamp':'Tiempo no válido. Usa HH:MM:SS,mmm o HH:MM:SS.mmm.','unsupported':'Bloque o ajustes no admitidos. Solo entradas SRT / VTT simples.','timing':'Los tiempos deben ser milisegundos enteros no negativos, con fin posterior al inicio.','overlap':'Hay entradas solapadas o desordenadas. Corrige los tiempos.','cue-text':'El texto debe tener 1–10.000 caracteres sin líneas vacías ni caracteres de control.','shift':'Introduce un número entero de milisegundos.','empty-search':'Introduce un texto para buscar.','generic':'No se pudo completar. Revisa los datos.'}}
 };
 let language='en',cues=[],statusCode='';
-try{language=localStorage.getItem('caption-language') || navigator.language.slice(0,2);}catch{language=navigator.language.slice(0,2);}
-if(!languages[language])language='en';
+language=browserLanguage('caption-language');
 const message=key=>languages[language][key];
 function status(value,error=false){statusCode=value;$('status').textContent=error?(languages[language].errors[value]||languages[language].errors.generic):message(value);$('status').classList.toggle('error',error);}
 function safely(action){try{action();status('ok');}catch(error){status(error.message,true);}}
