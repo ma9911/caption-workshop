@@ -2,7 +2,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 const port=Number(process.env.PORT || 8803);
 if (!Number.isInteger(port)||port<1||port>65535) throw new Error('PORT must be an integer from 1 to 65535');
-const files=new Map([['/',['index.html','text/html; charset=utf-8']],['/app.mjs',['app.mjs','text/javascript; charset=utf-8']],['/subtitles.mjs',['subtitles.mjs','text/javascript; charset=utf-8']],['/style.css',['style.css','text/css; charset=utf-8']],['/icon.svg',['icon.svg','image/svg+xml']]]);
+const files=new Map([['/',['index.html','text/html; charset=utf-8']],['/src/js/app.mjs',['src/js/app.mjs','text/javascript; charset=utf-8']],['/src/js/subtitles.mjs',['src/js/subtitles.mjs','text/javascript; charset=utf-8']],['/src/css/style.css',['src/css/style.css','text/css; charset=utf-8']],['/src/assets/icon.svg',['src/assets/icon.svg','image/svg+xml']]]);
 const server=http.createServer(async(req,res)=>{
   const host=req.headers.host;
   if (![ `127.0.0.1:${port}`, `localhost:${port}`].includes(host)) {res.writeHead(403);res.end('Forbidden host');return;}

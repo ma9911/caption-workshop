@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parse,serialize,shift,readingSpeed,LIMITS} from '../public/subtitles.mjs';
+import {parse,serialize,shift,readingSpeed,LIMITS} from '../public/src/js/subtitles.mjs';
 const srt='1\r\n00:00:01,250 --> 00:00:03,250\r\nHello, world!\r\n\r\n2\r\n00:00:04,000 --> 00:00:06,000\r\nПривет!';
 test('SRT and VTT preserve text and milliseconds through roundtrips',()=>{const cues=parse(srt);assert.equal(cues[0].start,1250);for(const format of ['srt','vtt'])assert.deepEqual(parse(serialize(cues,format)),cues);});
 test('VTT accepts minute timestamps, BOM and multiline text',()=>{assert.deepEqual(parse('\uFEFFWEBVTT\n\nalpha\n01:00.001 --> 01:03.000\nOne\nTwo'),[{start:60001,end:63000,text:'One\nTwo'}]);});

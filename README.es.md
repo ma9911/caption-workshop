@@ -1,6 +1,6 @@
 # Caption Workshop
 
-<img src="public/icon.svg" alt="Caption Workshop icon" width="112">
+<img src="./public/src/assets/icon.svg" alt="Caption Workshop icon" width="112">
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
@@ -44,11 +44,11 @@ La interfaz EN / RU / ES utiliza inicialmente el idioma del navegador. El select
 
 | Componente | Implementación | Fuente |
 | --- | --- | --- |
-| Analizador y exportación | Validación y serialización SRT / VTT | [public/subtitles.mjs](public/subtitles.mjs) |
-| Interfaz del navegador | JavaScript / HTML / CSS | [public/app.mjs](public/app.mjs) |
+| Analizador y exportación | Validación y serialización SRT / VTT | [public/subtitles.mjs](public/src/js/subtitles.mjs) |
+| Interfaz del navegador | JavaScript / HTML / CSS | [public/app.mjs](public/src/js/app.mjs) |
 | Servidor local | HTTP integrado de Node.js; recursos permitidos | [server.mjs](server.mjs) |
 
-Analizador y exportación: [public/subtitles.mjs](public/subtitles.mjs). Editor, idiomas y descargas: [public/app.mjs](public/app.mjs). Servidor y CSP: [server.mjs](server.mjs). Pruebas de límites y conversión: [test/subtitles.test.mjs](test/subtitles.test.mjs).
+Analizador y exportación: [public/subtitles.mjs](public/src/js/subtitles.mjs). Editor, idiomas y descargas: [public/app.mjs](public/src/js/app.mjs). Servidor y CSP: [server.mjs](server.mjs). Pruebas de límites y conversión: [test/subtitles.test.mjs](test/subtitles.test.mjs).
 
 <a id="readme-start"></a>
 

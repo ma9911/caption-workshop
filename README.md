@@ -1,6 +1,6 @@
 # Caption Workshop
 
-<img src="public/icon.svg" alt="Caption Workshop icon" width="112">
+<img src="./public/src/assets/icon.svg" alt="Caption Workshop icon" width="112">
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
@@ -47,8 +47,8 @@ The EN / RU / ES interface uses the browser language on first use, with an expli
 
 | Component | Source |
 | --- | --- |
-| Parser, validation, shifts and serialization | [public/subtitles.mjs](public/subtitles.mjs) |
-| Browser editing, local downloads, localization | [public/app.mjs](public/app.mjs) |
+| Parser, validation, shifts and serialization | [public/subtitles.mjs](public/src/js/subtitles.mjs) |
+| Browser editing, local downloads, localization | [public/app.mjs](public/src/js/app.mjs) |
 | Buildless static server / CSP | [server.mjs](server.mjs) |
 | Boundary and roundtrip tests | [test/subtitles.test.mjs](test/subtitles.test.mjs) |
 

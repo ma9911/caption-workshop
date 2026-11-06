@@ -1,6 +1,6 @@
 # Caption Workshop
 
-<img src="public/icon.svg" alt="Caption Workshop icon" width="112">
+<img src="./public/src/assets/icon.svg" alt="Caption Workshop icon" width="112">
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
@@ -44,11 +44,11 @@
 
 | Компонент | Реализация | Источник |
 | --- | --- | --- |
-| Парсер и экспорт | Проверка и сериализация SRT / VTT | [public/subtitles.mjs](public/subtitles.mjs) |
-| Интерфейс | JavaScript / HTML / CSS | [public/app.mjs](public/app.mjs) |
+| Парсер и экспорт | Проверка и сериализация SRT / VTT | [public/subtitles.mjs](public/src/js/subtitles.mjs) |
+| Интерфейс | JavaScript / HTML / CSS | [public/app.mjs](public/src/js/app.mjs) |
 | Локальный сервер | Встроенный HTTP Node.js; список разрешённых ресурсов | [server.mjs](server.mjs) |
 
-Парсер, проверки, экспорт: [public/subtitles.mjs](public/subtitles.mjs). Редактор, языки и скачивание: [public/app.mjs](public/app.mjs). Сервер и CSP: [server.mjs](server.mjs). Проверки границ и преобразований: [test/subtitles.test.mjs](test/subtitles.test.mjs).
+Парсер, проверки, экспорт: [public/subtitles.mjs](public/src/js/subtitles.mjs). Редактор, языки и скачивание: [public/app.mjs](public/src/js/app.mjs). Сервер и CSP: [server.mjs](server.mjs). Проверки границ и преобразований: [test/subtitles.test.mjs](test/subtitles.test.mjs).
 
 <a id="readme-start"></a>
 
