@@ -22,6 +22,33 @@ Windows: `Start.cmd`
 
 macOS / Linux: `sh start.sh`
 
-[Открыть приложение](http://127.0.0.1:8803/).
+[Открыть приложение](http://127.0.0.1:8803/) или нажмите `O` в окне запуска, чтобы открыть его в браузере по умолчанию.
+
+</details>
+
+<details>
+<summary>Командная строка</summary>
+
+Проверка, конвертация и сдвиг субтитров без браузера (Node.js 22+, без зависимостей):
+
+```sh
+node cli.mjs check captions.srt            # пересечения, слишком быстрые / короткие / долгие реплики, длинные строки
+node cli.mjs convert captions.srt --to vtt -o captions.vtt
+node cli.mjs shift captions.srt -500       # все реплики на 500 мс раньше; вывод в stdout или -o
+```
+
+Параметры `check`: `--max-cps 20`, `--min-duration 700`, `--max-duration 7000`, `--max-lines 2`, `--max-line-length 42`, `--format text|json`. Код выхода: 0 — замечаний нет, 1 — найдены замечания, 2 — ошибка. `convert` и `shift` не перезаписывают файл без `--force`, а сдвиг, дающий отрицательное время, ничего не записывает.
+
+</details>
+
+<details>
+<summary>Обслуживание</summary>
+
+```sh
+npm run clean         # показать то, что можно удалить (node_modules, логи, служебные файлы ОС); ничего не удаляет
+npm run clean:apply   # удалить; файлы под контролем git не затрагиваются
+```
+
+Те же команды: `make clean` и `make clean-apply`. `node scripts/clean.mjs --runtime` дополнительно считает мусором `runtime/`. Работает автономно, файлы вне этой папки не используются.
 
 </details>

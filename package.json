@@ -1,1 +1,20 @@
-{"name":"caption-workshop","version":"0.1.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node server.mjs","test":"node --test"},"license":"MIT"}
+{
+  "name": "caption-workshop",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "cli": "node cli.mjs",
+    "clean": "node scripts/clean.mjs",
+    "clean:apply": "node scripts/clean.mjs --apply"
+  },
+  "license": "MIT",
+  "bin": {
+    "caption-workshop": "cli.mjs"
+  }
+}
